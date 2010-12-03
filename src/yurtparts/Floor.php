@@ -1,13 +1,13 @@
 <?php
 // Software released under the General Public License (version 2 or later), available at
 // http://www.gnu.org/copyleft/gpl.html
-/****************************************************************************************
-Image d'un &eacute;l&eacute;ment de plancher ou tableau avec les dimensions (changer $echo).
+//********************************************************************************
+/**
+Image d'un &eacute;l&eacute;ment de plancher ou tableau avec les dimensions.
 
 @version  1.0
 @license  GPL
-@author   Thierry Graff
-@weblink  http://www.tig12.net
+@author   <a href='http://www.tig12.net'>Thierry Graff</a>
 @php      PHP5
 @history 2007.03.13 : Creation
 @history 2007.06.12 : transformation to a class
@@ -19,13 +19,13 @@ class Floor extends YurtPart{
   /**
     @param $params can be 'image' : returns a plan in an image
                        or 'table' : returns a table with the data
-  */
+  **/
   public function toHtml($params=''){
 //echo "<pre>"; print_r($this->data); echo "</pre>";
-    // Variables import&eacute;es
-    $D = $this->yurt->getConfig('general', 'D'); // diam&egrave;tre de la yourte, en m
+    // Variables impportees
+    $D = $this->yurt->getConfig('general', 'D'); // diametre de la yourte, en m
     //
-    // Valeurs &agrave; fixer &agrave; cette &eacute;tape
+    // Valeurs &agrave; fixer &agrave; cette etape
     $R1 = $this->yurt->getConfig('floor', 'R1'); // rayon du trou central, en cm
     $n = $this->yurt->getConfig('floor', 'n'); // nb de divisions du cercle
     $pm = $this->yurt->getConfig('floor', 'pm'); // Portee max (pour EF), en cm
@@ -77,18 +77,18 @@ class Floor extends YurtPart{
       $res = '';
       $res.= "<table>\n";
       $res.= "<tr>\n";
-      $res .= "<td valign='top'>\n";
+      $res .= "<td>\n";
         $res .= "OC = " . round($OC, 1) . " cm\n";
         $res .= "<br/>CE = " . round($CE, 1) . " cm\n";
         $res .= "<br/>EA = " . round($EA, 1) . " cm\n";
         $res .= "<br/>CA = " . round($CA, 1) . " cm\n";
       $res .= "</td>\n";
-      $res .= "<td valign='top'>\n";
+      $res .= "<td>\n";
         $res .= "CD = " . round($CD, 1) . " cm\n";
         $res .= "<br/>EF = " . round($EF, 1) . " cm\n";
         $res .= "<br/>AB = " . round($AB, 1) . " cm\n";
       $res .= "</td>\n";
-      $res .= "<td valign='top'>\n";
+      $res .= "<td>\n";
         $res .= "OH<sub>2</sub> = " . round($OH2, 1) . " cm\n";
         $res .= "<br/>H<sub>2</sub>H<sub>3</sub> = " . round($H2H3, 1) . " cm\n";
 //        $res .= "<br/>H<sub>3</sub>H<sub>1</sub> = " . round($H3H1, 1) . " cm\n";  ////////// BUG : a calculer

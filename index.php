@@ -10,14 +10,17 @@ Example of use of class Yurt
 @history 2007.05.04, 14h53 : Creation
 **********************************************************************************/
 
-$config = isset($_POST['config']) ? $_POST['config'] : '';
+//echo "<pre>"; print_r($_POST); echo "</pre>";
 
-if($config == ''){
-    displayForm();
-}
-else{
+$process = isset($_POST['config']);
+
+//if(false){
+if($process){
     compute();
     displayResults();
+}
+else{
+    displayForm();
 }
 
 
@@ -27,7 +30,7 @@ else{
 **/
 function compute(){
     require_once('src/Yurt.php');
-    $y = new Yurt('config-yourte2007.txt');
+    $y = new Yurt($_POST['config']);
     $output_dir = dirname(__FILE__) . '/output'; // no slash at the end
     $y->generateDocument($output_dir);
 }// end compute
@@ -39,7 +42,6 @@ function compute(){
 **/
 function displayResults(){
     echo "Document g&eacute;n&eacute;r&eacute;<a href='output/'><br/>Voir le r&eacute;sultat</a>";
-    
 }// end displayResults
 
 // ******************************************************
@@ -47,6 +49,21 @@ function displayResults(){
     Affiche le formulaire 
 **/
 function displayForm(){
-    
+?> 
+<html>
+    <head>
+        <title>Calcul plan yourte</title>
+    </head>
+    <body>
+        <form method="POST">
+            <textarea id="config" name="config" rows="30" cols="140">
+            <?php?>
+            </textarea>
+            <div><input type="submit" name=="__Q__" value="Calculer"/></div>
+        </form>
+    </body>
+</html>
+
+<?php
 }// end displayForm
 

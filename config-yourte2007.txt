@@ -1,17 +1,3 @@
-// Software released under the General Public License (version 2 or later), available at
-// http://www.gnu.org/copyleft/gpl.html
-/****************************************************************************************
-Fichier de configuration pour definir les caracteristiques d'une yourte
-
-@version  1.0
-@license  GPL
-@author   Thierry Graff
-@weblink  http://www.tig12.net
-@php      PHP5
-@history 2007.06.12 : Creation
-****************************************************************************************/
-
-
 // ************************** Document **************************
 /**
   Dans cette section, definir les documents a produire (par 'yes' ou 'no')

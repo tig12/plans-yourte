@@ -1,13 +1,13 @@
 <?php
 // Software released under the General Public License (version 2 or later), available at
 // http://www.gnu.org/copyleft/gpl.html
-/****************************************************************************************
+//********************************************************************************
+/**
 Calcul du treillis
 
 @version  1.0
 @license  GPL
-@author   Thierry Graff
-@weblink  http://www.tig12.net
+@author   <a href='http://www.tig12.net'>Thierry Graff</a>
 @php      PHP5
 @history 2007.05.07, 11h46 : Creation
 @history 2007.06.12 : transformation to a class
@@ -17,19 +17,18 @@ require_once(dirname(dirname(__FILE__)) . '/YurtPart.php');
 class Walls extends YurtPart{
   
   public function toHtml($params=''){
-    // Valeurs import&eacute;es
-    $D = $this->yurt->getConfig('general', 'D'); // diam&egrave;tre de la yourte, en m&egrave;tres
-    $h = $this->yurt->getConfig('general', 'h'); // hauteur de la yourte, en m&egrave;tres
+    // Valeurs importees
+    $D = $this->yurt->getConfig('general', 'D'); // diametre de la yourte, en metres
+    $h = $this->yurt->getConfig('general', 'h'); // hauteur de la yourte, en metres
     $np = $this->yurt->getConfig('general', 'np'); // nombre de perches
     //
-    // Valeurs &agrave; fixer &agrave; cette &eacute;tape
-    $h1 = $this->yurt->getConfig('walls', 'h1'); // d&eacute;passement en haut, en m&egrave;tres
-    $h2 = $this->yurt->getConfig('walls','h2'); // d&eacute;passement en bas, en m&egrave;tres
+    // Valeurs &agrave; fixer &agrave; cette etape
+    $h1 = $this->yurt->getConfig('walls', 'h1'); // depassement en haut, en metres
+    $h2 = $this->yurt->getConfig('walls','h2'); // depassement en bas, en metres
     $r = $this->yurt->getConfig('walls','r'); // Rayon du cercle fait par le treillis
-    $lt = $this->yurt->getConfig('walls','lt'); // C&ocirc;t&eacute; d'un losange, en m&egrave;tres
     $nt = $this->yurt->getConfig('walls','nt'); // Nombre de losanges verticaux (doit &ecirc;tre un entier)
-    $pst = $this->yurt->getConfig('walls','pst'); // longueur sans treillis, en m&egrave;tres
-    $cam = $this->yurt->getConfig('walls','cam'); // co&ucirc;t des tasseaux, au m&egrave;tre.
+    $pst = $this->yurt->getConfig('walls','pst'); // longueur sans treillis, en metres
+    $cam = $this->yurt->getConfig('walls','cam'); // cout des tasseaux, au metre.
     
     // calculs
     $pdt = 2 * M_PI * $r;
@@ -46,7 +45,7 @@ class Walls extends YurtPart{
     $coutTasseau = $cam * $ltas;
     $coutTotal = $cam * $lttas;
     
-    // Affichage des r&eacute;sultats
+    // Affichage des resultats
     $res = '';
     $res .= "<table>\n";
     $res .= "<tr><th colspan='2'>Donn&eacute;es de d&eacute;part</th></tr>\n";

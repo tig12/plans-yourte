@@ -1,0 +1,22 @@
+/* Styles used by yurt program */
+
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:12px;
+}
+a{ text-decoration:none; }
+
+
+#toc a{ padding-right:5px;}
+
+
+.result table{ border-collapse:collapse; }
+.result td{
+    padding:2px;
+    border:1px dotted black;
+    td{ vertical-align:top; }
+}
+.result th{ padding-top:10px; }
+
+
