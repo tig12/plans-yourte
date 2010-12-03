@@ -41,8 +41,12 @@ class Floor extends YurtPart{
     $fs = $this->yurt->getConfig('floor', 'fs'); // font size pour les lettres
     $fs2 = $this->yurt->getConfig('floor', 'fs2'); // font size pour les indices
     $fs3 = $this->yurt->getConfig('floor', 'fs3'); // font size pour les mesures
-    $font = $this->yurt->getConfig('floor', 'font'); // pour les lettres normales
-    $font2 = $this->yurt->getConfig('floor', 'font2'); // pour lettres grecques
+    $font = $this->yurt->getConfig('general', 'ROOT_DIR') . '/fonts/ARIAL.TTF';
+    $font2 = $this->yurt->getConfig('general', 'ROOT_DIR') . '/fonts/SYMBOL.TTF';
+echo "<br/>font = $font";
+echo "<br/>font2 = $font2";
+//    $font = $this->yurt->getConfig('floor', 'font'); // pour les lettres normales
+//    $font2 = $this->yurt->getConfig('floor', 'font2'); // pour lettres grecques
     $pointSize = $this->yurt->getConfig('floor', 'pointSize');
     
     // Calculs de base

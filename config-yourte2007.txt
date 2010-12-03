@@ -44,8 +44,8 @@ fs2 = 10          // font size pour les indices
 fs3 = 10          // font size pour les mesures
 //font = C:/WINDOWS/Fonts/ARIAL.TTF   // Police pour les lettres normales - windows
 //font2 = C:/WINDOWS/Fonts/SYMBOL.TTF // Police pour lettres grecques - windows
-font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // Police pour les lettres normales - linux ubuntu
-font2 = /usr/share/fonts/truetype/symbol/SYMBOL.TTF   // Police pour lettres grecques - linux ubuntu
+//font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // Police pour les lettres normales - linux ubuntu
+//font2 = /usr/share/fonts/truetype/symbol/SYMBOL.TTF   // Police pour lettres grecques - linux ubuntu
 pointSize = 6     // Diametre d'un point, en pixels
 
 
@@ -54,11 +54,11 @@ pointSize = 6     // Diametre d'un point, en pixels
 h1 = 0.12         // Depassement en haut, en metres
 h2 = 0.06         // Depassement en bas, en metres
 r = 3.2           // Rayon du cercle fait par le treillis
-lt = 0.50         // Cete d'un losange, en metres
+lt = 0.50         // Cote d'un losange, en metres
 nt = 3.5          // Nombre de losanges verticaux (doit etre multiple de 0.5)
 pst = 2.4         // Perimetre sans treillis, en metres
 etas = 0.03       // Epaisseur des tasseaux, en m
-cam = 0.69        // Coet des tasseaux, au metre.
+cam = 0.69        // Cout des tasseaux, au metre.
 
 
 // ************************** Couronne **************************
@@ -78,8 +78,6 @@ cam = 4.44        // cout au metre lineaire de planches, en euros
 // Plan d'une planche
 step = 5 // pas en degres
 lbpc = 80 // longueur d'un bout de planche, en cm
-font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // linux ubuntu
-//font = C:/WINDOWS/Fonts/ARIAL.TTF // windows
 hgap = 10 // espace inutile laisse au bord gauche de l'image
 vgap = 10 // espace inutile laisse au bord haut de l'image
 fs = 12 // font size

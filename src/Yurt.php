@@ -34,7 +34,9 @@ class Yurt{
             else{
                 $config = parse_ini_string2($what);
             }
+            $config['general']['ROOT_DIR'] = dirname(__FILE__);
             $this->config = $config;
+            $this->checkConfig();
         }
         catch(Exception $e){
             echo '<br/>Erreur : ' .    $e->getMessage() . "\n";
@@ -66,6 +68,28 @@ class Yurt{
         if($key1 == '') return $this->config;
         if($key2 == '') return $this->config[$key1];
         return $this->config[$key1][$key2];
+    }
+    
+    
+    //***************************************************
+    /**
+        Checks the validity of $this->config
+    **/
+    public function checkConfig(){
+        $msg = '';
+        // check general values - required for all parts
+        $needed = array('D', 'dc', 'h', 'pt', 'np', 'eiv');
+        foreach($needed as $var){
+            if(!isset($this->config['general'][$var])){
+                $msg .= "<div>- section <code>general</code> : <b>$var</b> est obligatoire</div>";
+            }
+            else if(!is_numeric($this->config['general'][$var])){
+                $msg .= "<div>- section <code>general</code> : <b>$var</b> doit être numérique</div>";
+            }
+        }
+        if($msg){
+            throw new Exception($msg);
+        }
     }
     
     
