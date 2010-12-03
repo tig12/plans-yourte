@@ -63,7 +63,14 @@ function displayForm(){
     </head>
     <body style="background:lightyellow;">
         <form method="POST">
-        Calcul du plan de yourte - zone d'édition : <br/>
+        <h2>Calcul du plan de yourte</h2>
+        Utilisation : 
+        <ul>
+            <li>Inspirez-vous d'une configuration valide, <a href='config-yourte.txt'>par exemple celle la</a></li>
+            <li>Adaptez les valeurs à votre yourte</li>
+            <li>Collez cette configuration dans la zone d'édition ci dessous</li>
+            <li>Cliquez sur "Générer les plans"</li>
+        </ul>
         <textarea id="config" name="config" rows="30" cols="140">
             <?php?>
             </textarea>
@@ -75,13 +82,6 @@ function displayForm(){
             <div><input type="submit" name="__Q__" value="Générer les plans"/></div>
             <div><input type="hidden" name="spamout" value="<?php echo $n; ?>"/></div>
         </form>
-        <br/>Utilisation : 
-        <ul>
-            <li>Inspirez-vous d'une configuration valide, <a href='config-yourte.txt'>par exemple celle la</a></li>
-            <li>Adaptez les valeurs à votre yourte</li>
-            <li>Collez cette configuration dans la zone d'édition ci dessus</li>
-            <li>Cliquez sur "Générer les plans"</li>
-        </ul>
     </body>
 </html>
 
