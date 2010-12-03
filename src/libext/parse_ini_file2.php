@@ -20,9 +20,10 @@ Works like php function parse_ini_file(), but tolerates also C-like comments (si
 function parse_ini_file2($fileName){
   $str = file_get_contents($fileName);
   $str = removeCLikeComments($str);
-  file_put_contents('tmp_parseinifile2', $str);
-  $array = parse_ini_file('tmp_parseinifile2', true);
-  unlink('tmp_parseinifile2');
+  $tmpfile = '/tmp/tmp_parseinifile2'; // must be writable
+  file_put_contents($tmpfile, $str);
+  $array = parse_ini_file($tmpfile, true);
+  unlink($tmpfile);
   return $array;
 }// end parse_ini_file2
       
