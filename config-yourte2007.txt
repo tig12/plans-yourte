@@ -1,0 +1,121 @@
+// Software released under the General Public License (version 2 or later), available at
+// http://www.gnu.org/copyleft/gpl.html
+/****************************************************************************************
+Fichier de configuration pour definir les caracteristiques d'une yourte
+
+@version  1.0
+@license  GPL
+@author   Thierry Graff
+@weblink  http://www.tig12.net
+@php      PHP5
+@history 2007.06.12 : Creation
+****************************************************************************************/
+
+
+// ************************** Document **************************
+/**
+  Dans cette section, definir les documents a produire (par 'yes' ou 'no')
+*/
+[document]
+general = yes
+floor = yes
+walls = yes
+crown = yes
+poles = yes
+linen_roof = yes
+
+// ************************** Forme generale **************************
+[general]
+D = 6.60          // diametre de la yourte, en m
+dc = 1.6          // diametre exterieur de la couronne, en m
+h = 2.0           // hauteur des murs au treillis, en m
+// il faut definir soit la pente du toit (pt) soit l'angle du toit (alpha_deg)
+pt = 35           // pente du toit, en pourcentage
+// alpha_deg = 30 // angle du toit, en degres
+np = 40           // nombre de perches
+eiv = 0.15        // epaisseur de l'isolant vertical, en m
+eit = 0.15        // epaisseur de l'isolant du toit, en m
+
+
+// ************************** Plancher en etoile **************************
+[floor]
+R1 = 80           // rayon du trou central, en cm
+n = 8             // nb de divisions du cercle
+pm = 110          // Portee max (pour EF), en cm
+//
+// Variables pour le dessin de l'image
+// Si vous changez n, changez aussi vgap1
+//
+scale = 1         // facteur d'echelle  1 cm <--> scale px
+th = 6            // epaisseur des chevrons, en pixels - doit etre pair
+// espaces entre la figure et le bord de l'image, en pixels
+hgap1 = 30    // espace horizontal gauche
+hgap2 = 70    // espace horizontal droit
+vgap1 = 40    // espace vertical gauche
+vgap2 = 40    // espace vertical droit
+fs = 12           // font size pour les lettres
+fs2 = 10          // font size pour les indices
+fs3 = 10          // font size pour les mesures
+//font = C:/WINDOWS/Fonts/ARIAL.TTF   // Police pour les lettres normales - windows
+//font2 = C:/WINDOWS/Fonts/SYMBOL.TTF // Police pour lettres grecques - windows
+font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // Police pour les lettres normales - linux ubuntu
+font2 = /usr/share/fonts/truetype/symbol/SYMBOL.TTF   // Police pour lettres grecques - linux ubuntu
+pointSize = 6     // Diametre d'un point, en pixels
+
+
+// ************************** Treillis **************************
+[walls]
+h1 = 0.12         // Depassement en haut, en metres
+h2 = 0.06         // Depassement en bas, en metres
+r = 3.2           // Rayon du cercle fait par le treillis
+lt = 0.50         // Cete d'un losange, en metres
+nt = 3.5          // Nombre de losanges verticaux (doit etre multiple de 0.5)
+pst = 2.4         // Perimetre sans treillis, en metres
+etas = 0.03       // Epaisseur des tasseaux, en m
+cam = 0.69        // Coet des tasseaux, au metre.
+
+
+// ************************** Couronne **************************
+[crown]
+hc = 0.10         // epaisseur horizontale de la couronne, en m
+vc = 0.10         // epaisseur verticale de la couronne, en m
+// planches
+wpc = 0.196       // largeur des planches, en m
+epc = 0.05        // epaisseur des planches, en m
+// perches
+lpc = 0.04        // longueur de perche dans la couronne, en m
+dpc = 0.04        // diametre des perches fichees dans la couronne, en m
+// detail
+AM = 0.01         // decalage vertical perche, en m
+// cout
+cam = 4.44        // cout au metre lineaire de planches, en euros
+// Plan d'une planche
+step = 5 // pas en degres
+lbpc = 80 // longueur d'un bout de planche, en cm
+font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // linux ubuntu
+//font = C:/WINDOWS/Fonts/ARIAL.TTF // windows
+hgap = 10 // espace inutile laisse au bord gauche de l'image
+vgap = 10 // espace inutile laisse au bord haut de l'image
+fs = 12 // font size
+scaleV = 7 // facteur d'echelle vertical ; 1 cm <--> $scaleV px
+scaleH = 7 // facteur d'echelle horizontal ; 1 cm <--> $scaleH px
+pointSize = 4
+
+// ************************** Perches **************************
+[poles]
+lpd = 0.022       // longueur de perche qui depasse, en m
+
+
+// ************************** Toile du toit **************************
+[linen_roof]
+//
+// toile disponible
+wtt = 1.12 // largeur toile toit, en m
+wttu = 1.10 // largeur toile toit utile (ourlets deduits), en m
+gtt = 560 // poids de la toile, en g / m
+cam = 6 // coet au metre, en euros
+//
+// toile du toit
+ltth = 0.085 // depassement toile en haut, en m
+lttb = 0.189 // depassement toile en bas, en m
+
