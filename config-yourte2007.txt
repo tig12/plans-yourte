@@ -42,10 +42,6 @@ vgap2 = 40    // espace vertical droit
 fs = 12           // font size pour les lettres
 fs2 = 10          // font size pour les indices
 fs3 = 10          // font size pour les mesures
-//font = C:/WINDOWS/Fonts/ARIAL.TTF   // Police pour les lettres normales - windows
-//font2 = C:/WINDOWS/Fonts/SYMBOL.TTF // Police pour lettres grecques - windows
-//font = /usr/share/fonts/truetype/msttcorefonts/Arial.ttf   // Police pour les lettres normales - linux ubuntu
-//font2 = /usr/share/fonts/truetype/symbol/SYMBOL.TTF   // Police pour lettres grecques - linux ubuntu
 pointSize = 6     // Diametre d'un point, en pixels
 
 

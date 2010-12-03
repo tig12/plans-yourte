@@ -73,28 +73,6 @@ class Yurt{
     
     //***************************************************
     /**
-        Checks the validity of $this->config
-    **/
-    public function checkConfig(){
-        $msg = '';
-        // check general values - required for all parts
-        $needed = array('D', 'dc', 'h', 'pt', 'np', 'eiv');
-        foreach($needed as $var){
-            if(!isset($this->config['general'][$var])){
-                $msg .= "<div>- section <code>general</code> : <b>$var</b> est obligatoire</div>";
-            }
-            else if(!is_numeric($this->config['general'][$var])){
-                $msg .= "<div>- section <code>general</code> : <b>$var</b> doit être numérique</div>";
-            }
-        }
-        if($msg){
-            throw new Exception($msg);
-        }
-    }
-    
-    
-    //***************************************************
-    /**
         Generates a document containing the plans of the yurt.
         Unique entry point of yurt API
         @param $outputDir The directory where the plans are saved
@@ -279,6 +257,86 @@ class Yurt{
             exit;
         }
     }// end generateDocument
+    
+    //***************************************************
+    /**
+        Checks the validity of $this->config
+        @throws Exception if errors found in config
+    **/
+    private function checkConfig(){
+        $msg = '';
+        // check document section
+        // incoherent value => set to false ; no error generated
+        $vars = array('general', 'floor', 'walls', 'crown', 'poles', 'linen_roof');
+        foreach($vars as $var){
+            if(!isset($this->config['document'][$var])){
+                $this->config['document'][$var] = false;
+            }
+        }
+        // check general section - required for all parts
+        // NOTE: not all values are necessary for all parts ; check could be more permissive
+// @todo fix pt / alpha_deg
+        $section = 'general';
+        $vars = array('D', 'dc', 'h', 'pt', 'np', 'eiv');
+        $msg .= $this->checkSection($section, $vars);
+        // check floor section
+        $section = 'floor';
+        if($this->config['document'][$section]){
+            $vars = array('R1', 'n', 'pm', 'scale', 'th', 'hgap1', 'hgap2', 'vgap1', 'vgap2', 'fs', 'fs2', 'fs3', 'pointSize');
+            $msg .= $this->checkSection($section, $vars);
+        }
+        // check walls section
+        $section = 'walls';
+        if($this->config['document'][$section]){
+            $vars = array('h1', 'h2', 'r', 'lt', 'nt', 'pst', 'etas', 'cam');
+            $msg .= $this->checkSection($section, $vars);
+        }
+        // check crown section
+        $section = 'crown';
+        if($this->config['document'][$section]){
+            $vars = array('hc', 'vc', 'wpc', 'epc', 'lpc', 'dpc', 'AM', 'cam', 'step', 'lbpc', 'hgap', 'vgap', 'fs', 'scaleV', 'scaleH', 'pointSize');
+            $msg .= $this->checkSection($section, $vars);
+        }
+        // check poles section
+        $section = 'poles';
+        if($this->config['document'][$section]){
+            $vars = array('lpd');
+            $msg .= $this->checkSection($section, $vars);
+        }
+        // check linen_roof section
+        $section = 'linen_roof';
+        if($this->config['document'][$section]){
+            $vars = array('wtt', 'wttu', 'gtt', 'cam', 'ltth', 'lttb');
+            $msg .= $this->checkSection($section, $vars);
+        }
+        //
+        if($msg){
+            throw new Exception($msg);
+        }
+    }// end checkConfig
+    
+    
+    // ******************************************************
+    /**
+        Checks the coherence of the variables of one section
+        Auxiliary method of checkConfig
+        @param $section ex 'floor' : the section to check
+        @param $vars ex array('h1', 'h2', 'r', 'lt', 'nt', 'pst', 'etas', 'cam')
+        @return An error message or empty string if section OK
+    **/
+    private function checkSection($section, $vars){
+        $msg = '';
+        foreach($vars as $var){
+            if(!isset($this->config[$section][$var])){
+                $msg .= "<div>- section <code>$section</code> : <b>$var</b> est obligatoire</div>";
+            }
+            else if(!is_numeric($this->config[$section][$var])){
+                $msg .= "<div>- section <code>$section</code> : <b>$var</b> doit être numérique (le programme lit la valeur : <b>{$this->config[$section][$var]}</b>).</div>";
+            }
+        }
+        return $msg;
+    }// end checkSection
+    
     
 }// end class Yurt
 

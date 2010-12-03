@@ -158,7 +158,6 @@ class Crown extends YurtPart{
     $step = $this->yurt->getConfig('crown', 'step'); // pas en degres
     $lbpc = $this->yurt->getConfig('crown', 'lbpc'); // longueur d'un bout de planche, en cm
     $wpc = $this->yurt->getConfig('crown', 'wpc'); // largeur d'un bout de planche, en cm
-//    $font = $this->yurt->getConfig('crown', 'font');
     $font = $this->yurt->getConfig('general', 'ROOT_DIR') . '/fonts/ARIAL.TTF';
     $hgap = $this->yurt->getConfig('crown', 'hgap'); // espace inutile laisse au bord gauche de l'image
     $vgap = $this->yurt->getConfig('crown', 'vgap'); // espace inutile laisse au bord haut de l'image
