@@ -93,7 +93,7 @@ lpd = 0.022       // longueur de perche qui depasse, en m
 wtt = 1.12 // largeur toile toit, en m
 wttu = 1.10 // largeur toile toit utile (ourlets deduits), en m
 gtt = 560 // poids de la toile, en g / m
-cam = 6 // coet au metre, en euros
+cam = 6 // cout au metre, en euros
 //
 // toile du toit
 ltth = 0.085 // depassement toile en haut, en m
