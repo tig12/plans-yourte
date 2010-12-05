@@ -68,7 +68,7 @@ function displayForm(){
         <ul>
             <li>Inspirez-vous de valeurs valides, <a href='config-yourte.txt'>par exemple celles la</a></li>
             <li>Adaptez les valeurs à votre yourte</li>
-            <li>Collez cette configuration dans la zone d'édition ci dessous</li>
+            <li>Copiez ces valeurs et collez les dans la zone d'édition ci dessous</li>
             <li>Cliquez sur "Générer les plans"</li>
         </ul>
         <textarea id="config" name="config" rows="30" cols="140">
