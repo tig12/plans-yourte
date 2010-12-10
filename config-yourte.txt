@@ -1,7 +1,7 @@
 // ************************** Document **************************
 /**
   Dans cette section, definir les documents a produire (par 'yes' ou 'no')
-*/
+**/
 [document]
 general = yes
 floor = yes

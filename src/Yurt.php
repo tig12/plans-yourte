@@ -104,6 +104,7 @@ class Yurt{
                 $config['general']['pt'] = 100 * atan($config['general']['alpha']);
             }
             $this->config = $config;
+            
             //
             //        General
             //
@@ -123,6 +124,7 @@ class Yurt{
                 $body .= "</td>\n";
                 $body .= "</tr></table>\n";
             }
+            
             //
             //        Plancher
             //
@@ -174,19 +176,21 @@ class Yurt{
                 $part = new Crown($this);
                 // main
                 if(!@copy("src/images/couronne_details.jpg", "$outputDir/couronne_details.jpg"))
-                    throw new Exception("Impossible d'&eacute;crire 'couronne_details.jpg' dans le r&eacute;pertoire $outputDir");
-                $body .= "<table><tr>\n";
-                $body .= "<td valign='top'>\n";
-                $body .= "<div class='result'>" . $part->toHtml('main') . "</div>";
-                $body .= "</td>\n";
-                $body .= "<td valign='top'>\n";
-                $body .= "<img src='couronne_details.jpg' alt='Yourte : detail d'un trou dans la couronne'/>";
-                $body .= "</td>\n";
-                $body .= "</tr></table>\n";
+                    throw new Exception("Impossible d'&eacute;crire 'couronne_details.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
                 // plank
                 $img = $part->toHtml('plank');
                 imagepng($img, "$outputDir/crown_plank.png");
-                $body .= '<h2>Mesures pour d&eacute;couper une planche</h2>';
+                
+                $body .= "<table><tr>\n";
+                $body .= "<td>\n";
+                $body .= "<div class='result'>" . $part->toHtml('main') . "</div>";
+                $body .= "</td>\n";
+                $body .= "<td style='vertical-align:bottom;'>\n";
+                $body .= "<img src='couronne_details.jpg' alt='Yourte : detail d'un trou dans la couronne'/>";
+                $body .= "</td>\n";
+                $body .= "</tr></table>\n";
+                
+                $body .= '<h2>Couronne : mesures pour d&eacute;couper une planche</h2>';
                 $body .= "<img src='crown_plank.png' alt='Mesures pour la decoupe d\'une planche de la couronne'/>";
                 $body .= "<div style='page-break-after:always;'></div>";
             }
@@ -199,7 +203,39 @@ class Yurt{
                 $body .= "<h2><a name='walls'>Treillis</a></h2>";
                 require_once('yurtparts/Walls.php');
                 $part = new Walls($this);
-                $body .= "<div class='result'>" . $part->toHtml() . "</div>";
+//                $body .= "<div class='result'>" . $part->toHtml() . "</div>";
+                if(!@copy("src/images/img_yourte_treillis3.jpg", "$outputDir/img_yourte_treillis3.jpg"))
+                    throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis3.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
+                if(!@copy("src/images/img_yourte_treillis4.jpg", "$outputDir/img_yourte_treillis4.jpg"))
+                    throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis4.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
+                if(!@copy("src/images/img_yourte_treillis5.jpg", "$outputDir/img_yourte_treillis5.jpg"))
+                    throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis5.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
+                
+                $body .= "<table><tr>\n";
+                $body .= "  <td valign='top'>\n";
+                $body .= "      <div class='result'>" . $part->toHtml('main') . "</div>";
+                $body .= "  </td>\n";
+                $body .= "  <td valign='top'>\n";
+                $body .= "      <table>\n";
+                $body .= "      <tr>\n";
+                $body .= "          <td valign='top'>\n";
+                $body .= "              <img src='img_yourte_treillis3.jpg' alt='Yourte : détail treillis croisillon'/>";
+                $body .= "          </td>\n";
+                $body .= "          <td valign='top' rowspan='2'>\n";
+                $body .= "              <img src='img_yourte_treillis5.jpg' alt='Yourte : détail perche sur treillis'/>";
+                $body .= "          </td>\n";
+                $body .= "      </tr>\n";
+                $body .= "      <tr>\n";
+                $body .= "          <td valign='top'>\n";
+                $body .= "              <img src='img_yourte_treillis4.jpg' alt='Yourte : détail hauteurs treillis'/>";
+                $body .= "          </td>\n";
+                $body .= "      </tr>\n";
+                $body .= "      </table>\n";
+                $body .= "  </td>\n";
+                $body .= "</tr></table>\n";
+                
+                
+
             }
             
             //
