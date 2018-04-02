@@ -50,7 +50,7 @@ abstract class YurtPart{
     @param $nb Number of meters
     @param $precision Nb of decimals in the result
   **/
-  public static function m2cm($nb, $precision=1){ return round($nb * 100, $precision); }
-}// end class YurtPart
-
-?>
+  public static function m2cm($nb, $precision=1){
+      return round($nb * 100, $precision);
+  }
+}// end class

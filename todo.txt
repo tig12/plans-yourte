@@ -2,9 +2,7 @@ Treillis : mettre schema pour lt, lv
 
 Toile du toit : mettre la surface, R' ; mettre largeur des bandes
 
-
 passer resultat au validateur
-ajouter header + utf8 dans resultat
 parse_ini_file2 à virer ? (rep /tmp en dur)
 
 

@@ -59,7 +59,7 @@ class General extends YurtPart{
              <b>&alpha; = " . round($alpha*180/M_PI, 1) . " &deg;</b>
              <br/>&nbsp;&nbsp; = " . $alpha . " radians</b>
              </td></tr>\n";
-    $res .= "<tr><td>Diamètre toile du toit</td><td><b>pt = $pt %</b></td></tr>\n";
+    $res .= "<tr><td>DiamÃštre toile du toit</td><td><b>pt = $pt %</b></td></tr>\n";
     //
     $res .= "<tr><th colspan='2'>Hauteurs</th></tr>\n";
     $res .= "<tr><td>Hauteur des murs</td><td><b>h = " . self::formatMeters($h) . "</b></td></tr>\n";

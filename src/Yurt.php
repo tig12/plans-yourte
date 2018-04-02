@@ -42,7 +42,7 @@ class Yurt{
             echo '<br/>Erreur : ' .    $e->getMessage() . "\n";
             exit;
         }
-    }// end __construct
+    }
     
     
     //***************************************************
@@ -153,7 +153,7 @@ class Yurt{
                 $body .= "<h2><a name='poles'>Perches</a></h2>";
                 require_once('yurtparts/Poles.php');
                 $poles = new Poles($this); // called $poles, not $part, because needed by LinenRoof
-                if(!@copy("src/images/schema_perches.jpg", "$outputDir/schema_perches.jpg"))
+                if(!@copy("../src/images/schema_perches.jpg", "$outputDir/schema_perches.jpg"))
                     throw new Exception("Impossible d'&eacute;crire dans le r&eacute;pertoire $outputDir");
                 $body .= "<table style='page-break-after:always;'><tr>\n";
                 $body .= "<td valign='top'>\n";
@@ -175,7 +175,7 @@ class Yurt{
                 require_once('yurtparts/Crown.php');
                 $part = new Crown($this);
                 // main
-                if(!@copy("src/images/couronne_details.jpg", "$outputDir/couronne_details.jpg"))
+                if(!@copy("../src/images/couronne_details.jpg", "$outputDir/couronne_details.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'couronne_details.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
                 // plank
                 $img = $part->toHtml('plank');
@@ -204,11 +204,11 @@ class Yurt{
                 require_once('yurtparts/Walls.php');
                 $part = new Walls($this);
 //                $body .= "<div class='result'>" . $part->toHtml() . "</div>";
-                if(!@copy("src/images/img_yourte_treillis3.jpg", "$outputDir/img_yourte_treillis3.jpg"))
+                if(!@copy("../src/images/img_yourte_treillis3.jpg", "$outputDir/img_yourte_treillis3.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis3.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
-                if(!@copy("src/images/img_yourte_treillis4.jpg", "$outputDir/img_yourte_treillis4.jpg"))
+                if(!@copy("../src/images/img_yourte_treillis4.jpg", "$outputDir/img_yourte_treillis4.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis4.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
-                if(!@copy("src/images/img_yourte_treillis5.jpg", "$outputDir/img_yourte_treillis5.jpg"))
+                if(!@copy("../src/images/img_yourte_treillis5.jpg", "$outputDir/img_yourte_treillis5.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'img_yourte_treillis5.jpg' dans le r&eacute;pertoire <b>$outputDir</b>");
                 
                 $body .= "<table><tr>\n";
@@ -219,15 +219,15 @@ class Yurt{
                 $body .= "      <table>\n";
                 $body .= "      <tr>\n";
                 $body .= "          <td valign='top'>\n";
-                $body .= "              <img src='img_yourte_treillis3.jpg' alt='Yourte : détail treillis croisillon'/>";
+                $body .= "              <img src='img_yourte_treillis3.jpg' alt='Yourte : dÃ©tail treillis croisillon'/>";
                 $body .= "          </td>\n";
                 $body .= "          <td valign='top' rowspan='2'>\n";
-                $body .= "              <img src='img_yourte_treillis5.jpg' alt='Yourte : détail perche sur treillis'/>";
+                $body .= "              <img src='img_yourte_treillis5.jpg' alt='Yourte : dÃ©tail perche sur treillis'/>";
                 $body .= "          </td>\n";
                 $body .= "      </tr>\n";
                 $body .= "      <tr>\n";
                 $body .= "          <td valign='top'>\n";
-                $body .= "              <img src='img_yourte_treillis4.jpg' alt='Yourte : détail hauteurs treillis'/>";
+                $body .= "              <img src='img_yourte_treillis4.jpg' alt='Yourte : dÃ©tail hauteurs treillis'/>";
                 $body .= "          </td>\n";
                 $body .= "      </tr>\n";
                 $body .= "      </table>\n";
@@ -251,11 +251,11 @@ class Yurt{
                 }
                 $part = new Roof($this);
                 // main
-                if(!@copy("src/images/forme_toit_yourte.jpg", "$outputDir/forme_toit_yourte.jpg"))
+                if(!@copy("../src/images/forme_toit_yourte.jpg", "$outputDir/forme_toit_yourte.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'forme_toit_yourte.jpg' dans le r&eacute;pertoire $outputDir");
-                if(!@copy("src/images/toile_toit3.jpg", "$outputDir/toile_toit3.jpg"))
+                if(!@copy("../src/images/toile_toit3.jpg", "$outputDir/toile_toit3.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'toile_toit3.jpg' dans le r&eacute;pertoire $outputDir");
-                if(!@copy("src/images/toile_toit6.jpg", "$outputDir/toile_toit6.jpg"))
+                if(!@copy("../src/images/toile_toit6.jpg", "$outputDir/toile_toit6.jpg"))
                     throw new Exception("Impossible d'&eacute;crire 'toile_toit6.jpg' dans le r&eacute;pertoire $outputDir");
                 $body .= "<table style='page-break-after:always;'><tr>\n";
                 $body .= "<td valign='top'>\n";
@@ -283,7 +283,7 @@ class Yurt{
                             . $FOOTER;
             //
             //
-            if(!@copy("src/css/style.css", "$outputDir/style.css"))
+            if(!@copy("../src/css/style.css", "$outputDir/style.css"))
                 throw new Exception("Impossible d'&eacute;crire 'style.css' dans le r&eacute;pertoire $outputDir");
             file_put_contents("$outputDir/index.html", $body);
             header("$outputDir/index.html");
@@ -292,7 +292,7 @@ class Yurt{
             echo '<br/>Erreur Yurt.php line ' . $e->getLine() . ' - ' . $e->getMessage() . "\n";
             exit;
         }
-    }// end generateDocument
+    }
     
     //***************************************************
     /**
@@ -349,7 +349,7 @@ class Yurt{
         if($msg){
             throw new Exception($msg);
         }
-    }// end checkConfig
+    }
     
     
     // ******************************************************
@@ -367,14 +367,14 @@ class Yurt{
                 $msg .= "<div>- section <code>$section</code> : <b>$var</b> est obligatoire</div>";
             }
             else if(!is_numeric($this->config[$section][$var])){
-                $msg .= "<div>- section <code>$section</code> : <b>$var</b> doit être numérique (le programme lit la valeur : <b>{$this->config[$section][$var]}</b>).</div>";
+                $msg .= "<div>- section <code>$section</code> : <b>$var</b> doit Ãªtre numÃ©rique (le programme lit la valeur : <b>{$this->config[$section][$var]}</b>).</div>";
             }
         }
         return $msg;
-    }// end checkSection
+    }
     
     
-}// end class Yurt
+}// end class
 
 $HEADER = <<<HEADER
         <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
